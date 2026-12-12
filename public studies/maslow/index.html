@@ -3,251 +3,183 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Climb the Pyramid: Abraham Maslow</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Noto+Sans+JP:wght@400;500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<title>Maslow Museum</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Newsreader:ital,wght@0,400;0,600;1,400&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1c2340;--paper:#fbfaf6;--sky:#e3edf8;--sun:#f2a93b;--leaf:#2f8a64;--rose:#c9475a;--mute:#5b6280;--line:#d5dbe8;
---l1:#6b5b4b;--l2:#3f7fae;--l3:#2f8a64;--l4:#d98a2b;--l5:#c9475a}
+:root{--wall:#15131c;--cream:#f4ecd8;--brass:#c9a24b;--cy:#3de8ff;--mg:#ff4fa3;--lime:#9dff5b;--ink:#1d1a14;
+--c0:#a9805a;--c1:#4aa3df;--c2:#3fbf7f;--c3:#f5a524;--c4:#ff4fa3}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Source Sans 3","Noto Sans JP",sans-serif}
-h1,h2,h3{font-family:"Bricolage Grotesque","Noto Sans JP",sans-serif;line-height:1.15;margin:0}
-.jp{font-family:"Noto Sans JP",sans-serif;color:var(--mute);font-size:.82em;display:block;line-height:1.5}
-body.nojp .jp{display:none}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-header.bar{position:sticky;top:0;z-index:5;background:rgba(251,250,246,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:8px 18px}
-.bar .prog{flex:1;height:10px;background:var(--line);border-radius:9px;overflow:hidden}
-.bar .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--l2),var(--sun),var(--l5));transition:width .5s}
-.tog{border:2px solid var(--ink);background:#fff;border-radius:20px;padding:2px 12px;font-weight:600;font-size:.8em}
-.hero{background:var(--ink);color:#fff;padding:48px 18px 0;text-align:center;overflow:hidden}
-.hero h1{font-size:clamp(2.2rem,7vw,4.2rem);font-weight:800}
-.hero p{max-width:34em;margin:12px auto 0;color:#cfd6ee}
-.hero .jp{color:#9aa5cf}
-.climb{margin:28px auto 0;max-width:640px;display:flex;flex-direction:column-reverse;align-items:center}
-.lv{border:0;color:#fff;font-weight:600;padding:12px 8px;font-family:"Bricolage Grotesque","Noto Sans JP",sans-serif;font-size:1rem;transition:transform .2s,filter .2s;clip-path:var(--cp)}
-.lv:hover{filter:brightness(1.15)}.lv.on{transform:scale(1.04);filter:brightness(1.2)}
-.lv small{display:block;font:400 .72em "Noto Sans JP",sans-serif;opacity:.9}
-body.nojp .lv small{display:none}
-.hint{color:#9aa5cf;font-size:.9em;padding:10px 0 0}
-main{max-width:860px;margin:0 auto;padding:0 18px 80px}
-section{padding-top:56px}
-section>h2{font-size:clamp(1.6rem,4.5vw,2.3rem)}
-section>p.lead{color:var(--mute);margin:6px 0 20px}
-.panel{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:18px 20px;margin:-2px auto 0;max-width:640px;text-align:left;color:var(--ink);box-shadow:6px 6px 0 var(--c,var(--sun))}
-.panel h3{font-size:1.5rem;color:var(--c)}
-.panel ul{margin:8px 0 0;padding-left:20px}
-.tl{display:flex;gap:14px;overflow-x:auto;padding:8px 2px 18px;scroll-snap-type:x mandatory}
-.tl article{flex:0 0 220px;scroll-snap-align:start;background:#fff;border:2px solid var(--line);border-top:8px solid var(--sun);border-radius:10px;padding:12px 14px}
-.tl b{font:800 1.8rem "Bricolage Grotesque";display:block;color:var(--l2)}
-.tl article:nth-child(even){border-top-color:var(--l3)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
-.fc{perspective:900px;height:170px;border:0;background:none;padding:0}
-.fc div{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
-.fc.flip div{transform:rotateY(180deg)}
-.fc span{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;border:2px solid var(--ink)}
-.fc .f{background:var(--sky);font:800 1.3rem "Bricolage Grotesque"}
-.fc .b{background:#fff;transform:rotateY(180deg);font-size:.95rem;line-height:1.4}
-.sortbox{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;padding:12px;background:var(--sky);border-radius:12px}
-.chip{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:4px 14px;font-size:.95rem}
-.chip.sel{background:var(--sun);transform:scale(1.05)}
-.chip.ok{border-color:var(--leaf);background:#e6f4ec}
-.chip.no{border-color:var(--rose);animation:sh .3s}
-@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.slots{display:grid;gap:8px;margin-top:12px}
-.slot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:2px dashed var(--line);border-radius:10px;padding:8px 10px;background:#fff;text-align:left;width:100%}
-.slot:hover{border-color:var(--ink)}
-.slot strong{min-width:150px;color:var(--c)}
-.q{background:#fff;border:2px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
-.q h3{font-size:1.1rem;margin-bottom:8px}
-.opt{display:block;width:100%;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0}
-.opt:hover:not(:disabled){border-color:var(--ink)}
-.opt.ok{background:#e6f4ec;border-color:var(--leaf)}.opt.no{background:#fbe6e9;border-color:var(--rose)}
-.fb{font-size:.95rem;margin-top:6px;min-height:1.2em}
-.score{font:800 1.4rem "Bricolage Grotesque";margin-top:10px}
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.cmp>div{border-radius:12px;padding:14px;color:#fff}
-textarea{width:100%;min-height:140px;border:2px solid var(--ink);border-radius:10px;padding:12px;font:inherit;background:#fff}
-.starters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.starters button{background:var(--sky);border:2px solid var(--ink);border-radius:8px;padding:4px 10px;font-size:.9rem}
-.done{margin-top:50px;text-align:center;background:var(--ink);color:#fff;border-radius:16px;padding:28px;display:none}
-.done.show{display:block}
-@media(max-width:560px){.cmp{grid-template-columns:1fr}.slot strong{min-width:0;width:100%}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body{margin:0;min-height:100vh;color:#eee;font:19px/1.55 Newsreader,"Noto Sans JP",serif;
+background:radial-gradient(ellipse 70% 45% at 50% 0,#3a3354 0,transparent 70%),repeating-linear-gradient(90deg,#15131c 0 38px,#181621 38px 40px)}
+.px{font-family:"Press Start 2P","Noto Sans JP",monospace;line-height:1.5;letter-spacing:0}
+.jp{display:block;font:400 .82em/1.5 "Noto Sans JP",sans-serif;opacity:.8}
+.nojp .jp,.nojp .jps{display:none}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:3px solid var(--brass);background:#0d0c12;position:sticky;top:0;z-index:5}
+.top h1{flex:1;margin:0;font-size:.62rem;color:var(--brass);text-align:center}
+.btn{background:#2a2540;border:0;border-radius:4px;padding:10px 14px;font:.6rem "Press Start 2P",monospace;color:#fff;box-shadow:0 4px 0 #0d0c12,inset 0 0 0 2px var(--cy)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0d0c12,inset 0 0 0 2px var(--cy)}
+.btn.go{background:#1e6b3a;box-shadow:0 4px 0 #0d0c12,inset 0 0 0 2px var(--lime)}
+.btn.no{background:#7a1f3d;box-shadow:0 4px 0 #0d0c12,inset 0 0 0 2px var(--mg)}
+.btn:disabled{opacity:.35}
+#stage{max-width:900px;margin:0 auto;padding:22px 16px 70px}
+.hero{text-align:center;margin:10px 0 26px}
+.hero h2{font-size:clamp(1rem,4.6vw,1.9rem);color:var(--cy);text-shadow:3px 3px 0 var(--mg);margin:0 0 10px}
+.hero p{margin:0;color:#c9c4dc}
+.wing{font-size:.7rem;color:var(--brass);margin:26px 0 12px;border-bottom:2px dashed #4b4466;padding-bottom:8px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.door{position:relative;background:linear-gradient(#262040,#1a1630);border:3px solid var(--brass);border-radius:90px 90px 6px 6px/70px 70px 6px 6px;padding:26px 12px 14px;text-align:center;transition:transform .15s}
+.door:hover{transform:translateY(-4px);border-color:var(--cy)}
+.door .e{font-size:2.2rem;display:block}
+.door b{display:block;font:.58rem "Press Start 2P",monospace;margin:8px 0 4px;color:#fff;line-height:1.6}
+.door .st{position:absolute;top:8px;right:12px;font-size:1.2rem;opacity:.25}
+.door.ok .st{opacity:1;color:var(--lime)}
+.door.arc{border-color:var(--mg);background:linear-gradient(#35193a,#1d1030)}
+.plaque{background:var(--cream);color:var(--ink);border:3px double var(--brass);padding:16px 20px;border-radius:3px;box-shadow:0 8px 0 rgba(0,0,0,.35);max-width:640px;margin:18px auto}
+.plaque h3{margin:0 0 6px;font:600 1.4rem Newsreader,serif}
+.plaque .jp{color:#5a4d36}
+.plaque ul{margin:6px 0 0;padding-left:20px}
+.frame{width:210px;height:210px;margin:10px auto;border:14px solid var(--brass);outline:3px solid #6e5420;background:radial-gradient(circle,#fff6d6,#cdbb83);display:grid;place-items:center;font-size:5.5rem;box-shadow:0 0 60px 8px rgba(255,230,150,.28),inset 0 0 25px rgba(0,0,0,.4)}
+.yr{font-size:1.6rem;color:var(--cy);text-align:center;text-shadow:3px 3px 0 var(--mg)}
+.nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:18px}
+.dots i{display:inline-block;width:10px;height:10px;margin:0 3px;background:#4b4466;border-radius:50%}
+.dots i.on{background:var(--cy)}
+svg.pyr{width:100%;max-width:620px;display:block;margin:0 auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.lay{cursor:pointer;transition:filter .2s}
+.lay polygon{stroke:#fff;stroke-width:3;stroke-linejoin:round}
+.lay:hover,.lay.on{filter:brightness(1.3) drop-shadow(0 0 8px #fff)}
+.lay.dim{opacity:.25}
+.lay.flash polygon{animation:fl .5s}
+@keyframes fl{50%{fill:#fff}}
+.lay text{font:700 15px Newsreader,serif;fill:#fff}
+.lay .sm{font:12px "Noto Sans JP",sans-serif;fill:#cfc8e6}
+.hud{display:flex;justify-content:space-between;font:.6rem "Press Start 2P",monospace;color:var(--lime);margin-bottom:14px;gap:8px;flex-wrap:wrap}
+.hud .hp{color:var(--mg)}
+.incoming{background:#0d0c12;border:3px solid var(--cy);border-radius:6px;padding:16px;text-align:center;font-size:1.3rem;box-shadow:0 0 20px rgba(61,232,255,.3);margin-bottom:12px}
+.big{background:#0d0c12;border:3px solid var(--mg);border-radius:6px;text-align:center;padding:28px 14px}
+.card{width:100%;min-height:190px;background:var(--cream);color:var(--ink);border:6px solid var(--brass);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;font-size:1.2rem}
+.card .w{font:600 2.2rem Newsreader,serif}
+.opt{display:block;width:100%;text-align:left;background:#241f3a;border:3px solid #4b4466;border-radius:6px;padding:10px 14px;margin:9px 0}
+.opt:hover:not(:disabled){border-color:var(--cy)}
+.opt.ok{border-color:var(--lime);background:#1c3a26}.opt.bad{border-color:var(--mg);background:#431a33}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.two{display:flex;gap:12px;justify-content:center;margin:14px 0}
+textarea{width:100%;min-height:150px;background:var(--cream);color:var(--ink);border:4px solid var(--brass);border-radius:6px;padding:12px;font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{background:#241f3a;border:2px solid var(--cy);border-radius:4px;padding:4px 10px;font-size:.9rem}
+.res{text-align:center}.res h2{font-size:1.3rem;color:var(--lime);margin:12px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="bar">
-  <strong style="font-family:'Bricolage Grotesque'">Maslow</strong>
-  <div class="prog" aria-label="Progress"><i id="pb"></i></div>
-  <button class="tog" id="tg" aria-pressed="true">日本語 ON</button>
-</header>
-
-<div class="hero">
-  <h1>Climb the Pyramid</h1>
-  <p>What makes people do what they do? One psychologist, Abraham Maslow, said: <b>needs</b>. Tap each level to start climbing.
-  <span class="jp">人は何に動かされるのか？心理学者マズローの答えは「欲求」。各段階をタップして登ろう。</span></p>
-  <div class="climb" id="pyr"></div>
-  <div id="lvinfo" style="padding:0 18px"><p class="hint">↑ Tap a level / 段階をタップ</p></div>
-  <div style="height:36px"></div>
-</div>
-
-<main>
-<section>
-  <h2>1. Who was Maslow?</h2>
-  <p class="lead">Swipe through his life. <span class="jp">スワイプして人生をたどろう。</span></p>
-  <div class="tl" id="tl"></div>
-  <p>He studied <b>healthy</b> people, not only sick people. This idea is called <b>humanistic psychology</b>.
-  <span class="jp">病気の人だけでなく、健康な人を研究した。これが「人間性心理学」。</span></p>
-</section>
-
-<section>
-  <h2>2. Key words</h2>
-  <p class="lead">Tap a card to flip it. Say each word out loud. <span class="jp">カードをタップ。声に出して言ってみよう。</span></p>
-  <div class="cards" id="fcs"></div>
-</section>
-
-<section>
-  <h2>3. Which level is it?</h2>
-  <p class="lead">Tap a sentence, then tap the level where it belongs. <span class="jp">文をタップ → 合う段階をタップ。</span></p>
-  <div class="sortbox" id="sb"></div>
-  <div class="slots" id="slots"></div>
-  <p id="sortmsg" class="score"></p>
-</section>
-
-<section>
-  <h2>4. Two kinds of needs</h2>
-  <p class="lead">Maslow said needs are not all the same. <span class="jp">欲求には2種類ある。</span></p>
-  <div class="cmp">
-    <div style="background:var(--l1)"><h3>D-needs</h3><b>Deficiency needs</b><span class="jp" style="color:#f0e6dc">欠乏欲求</span>
-      Come from <b>lacking</b> something. Levels 1–4. We must meet them to avoid unpleasant feelings.
-      <span class="jp" style="color:#f0e6dc">足りないことから生まれる。第1〜4段階。</span></div>
-    <div style="background:var(--l5)"><h3>B-needs</h3><b>Growth (Being) needs</b><span class="jp" style="color:#fbe3e7">成長欲求</span>
-      Come from a wish to <b>grow</b>. Not from lacking. Self-actualization is a B-need.
-      <span class="jp" style="color:#fbe3e7">成長したい気持ちから生まれる。自己実現はこれ。</span></div>
-  </div>
-</section>
-
-<section>
-  <h2>5. Quiz</h2>
-  <p class="lead">Six questions. Look back at the reading if you need to. <span class="jp">6問。読み物を見返してOK。</span></p>
-  <div id="quiz"></div>
-  <p class="score" id="qs"></p>
-</section>
-
-<section>
-  <h2>6. Is Maslow right?</h2>
-  <p class="lead">Many scholars criticize the pyramid. <span class="jp">多くの学者がこの理論を批判している。</span></p>
-  <div class="q">
-    <h3>Criticism 1: The method</h3>
-    Maslow studied the lives of only <b>21 people</b> he chose himself. So his idea of "self-actualized" is <b>subjective</b>: it is his opinion, not proven science.
-    <span class="jp">自分で選んだ21人だけを研究した。「自己実現」は主観的な見方で、科学的に証明されたものではない。</span>
-  </div>
-  <div class="q">
-    <h3>Criticism 2: The order</h3>
-    Maslow said lower needs must be met first. But people in <b>poverty</b> can still feel love and belonging.
-    <span class="jp">下の欲求が先に満たされる必要があると言ったが、貧しい人も愛や所属を感じられる。</span>
-  </div>
-  <div class="q" style="border-color:var(--leaf)">
-    <h3>Still important</h3>
-    He moved psychology toward <b>positive</b> human nature, mental health, and potential.
-    <span class="jp">それでも、心理学を人間の前向きな面へ向けた功績は大きい。</span>
-  </div>
-</section>
-
-<section>
-  <h2>7. Your turn: write</h2>
-  <p class="lead">Which level are you on today? Do you agree with Maslow? Write 3–5 sentences in English. <span class="jp">今日のあなたはどの段階？マズローに賛成？英語で3〜5文書こう。</span></p>
-  <div class="starters" id="st"></div>
-  <textarea id="ta" placeholder="Write here... / ここに書こう"></textarea>
-  <p class="fb" id="wc"></p>
-</section>
-
-<div class="done" id="done">
-  <h2>You climbed the pyramid! 🏔</h2>
-  <p>Show your teacher your writing and your quiz score.<span class="jp" style="color:#9aa5cf">書いた文とクイズの得点を先生に見せよう。</span></p>
-</div>
-</main>
+<div class="top"><button class="btn" id="back" hidden>◀ MENU</button><h1 class="px" id="ttl">MASLOW MUSEUM</h1><button class="btn" id="jt" hidden>日本語 ON</button></div>
+<div id="stage"></div>
 
 <script>
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),st=$('#stage');
+const jp=(a,b)=>`${a}<span class="jp">${b}</span>`;
+const C=['var(--c0)','var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
 const L=[
- {k:'Physiological',jp:'生理的欲求',c:'var(--l1)',cp:'polygon(0 0,100% 0,100% 100%,0 100%)',w:'100%',d:'The most basic needs for survival. Everything else is secondary until these are met.',djp:'生きるための最も基本的な欲求。これが満たされるまで他は二の次。',ex:['food','water','air','sleep','homeostasis (body balance)']},
- {k:'Safety',jp:'安全の欲求',c:'var(--l2)',cp:'polygon(0 0,100% 0,96% 100%,4% 100%)',w:'84%',d:'Needs for security and a safety net against accidents.',djp:'安心・安全と、事故に備える仕組みへの欲求。',ex:['a home and a safe neighborhood','financial security','health','insurance']},
- {k:'Love and Belonging',jp:'愛と所属の欲求',c:'var(--l3)',cp:'polygon(0 0,100% 0,95% 100%,5% 100%)',w:'66%',d:'Also called social needs: to belong, be loved, feel accepted, and not be lonely.',djp:'社会的欲求ともいう。所属し、愛され、受け入れられたい。',ex:['friends','romantic relationships','family','religious or community groups']},
- {k:'Esteem',jp:'承認(尊重)の欲求',c:'var(--l4)',cp:'polygon(0 0,100% 0,93% 100%,7% 100%)',w:'48%',d:'The need to be respected and valued, and to feel you contribute to the world.',djp:'尊重され、価値を認められ、世の中に貢献していると感じたい。',ex:['professional activities','athletic teams','hobbies','academic accomplishments']},
- {k:'Self-Actualization',jp:'自己実現の欲求',c:'var(--l5)',cp:'polygon(50% 0,100% 100%,0 100%)',w:'30%',d:'The need to realize your full potential: to become everything you are capable of becoming.',djp:'持てる力を最大限に発揮し、なれる自分になりたい。',ex:['be the best possible painter','be an ideal father']}
-];
-let done={};
-function prog(){const n=Object.keys(done).length;$('#pb').style.width=n/6*100+'%';if(n>=6)$('#done').classList.add('show')}
-function mark(k){done[k]=1;prog()}
+{k:'Physiological',j:'生理的欲求',e:'🍞',d:'The most basic needs for survival. Everything else is secondary until these are met.',dj:'生きるための最も基本的な欲求。これが満たされるまで他は二の次。',x:['food','water','air','sleep','homeostasis']},
+{k:'Safety',j:'安全の欲求',e:'🏠',d:'Needs for security, and for a safety net against accidents.',dj:'安心・安全と、事故に備える仕組みへの欲求。',x:['a home and a safe neighborhood','financial security','health','insurance']},
+{k:'Love and Belonging',j:'愛と所属の欲求',e:'🤝',d:'Also called social needs: to belong, be loved, feel accepted, and not be lonely.',dj:'社会的欲求ともいう。所属し、愛され、受け入れられたい。',x:['friendships','romantic relationships','family','religious or community groups']},
+{k:'Esteem',j:'承認(尊重)の欲求',e:'🏆',d:'The need to be respected and valued, and to feel you contribute to the world.',dj:'尊重され、価値を認められ、世の中に貢献していると感じたい。',x:['professional activities','athletic teams','hobbies','academic accomplishments']},
+{k:'Self-Actualization',j:'自己実現の欲求',e:'⭐',d:'The need to realize your full potential: to become everything you are capable of becoming.',dj:'持てる力を最大限に発揮し、なれる自分になりたい。',x:['be the best possible painter','be an ideal father']}];
+const R=[
+['man','LEARN','Meet Maslow','マズローとは','🎓'],['pyr','LEARN','The Pyramid','欲求のピラミッド','🔺'],
+['two','LEARN','Two Kinds of Needs','2種類の欲求','⚖️'],['cri','LEARN','The Critics','批判','🔍'],
+['wrd','REVIEW','Word Cards','単語カード','🃏'],['srt','REVIEW','Pyramid Sorter','ピラミッド仕分け','🕹️'],
+['qz','REVIEW','Quiz Challenge','クイズに挑戦','👾'],['wr','REVIEW','Write It','書いてみよう','✍️']];
+let done={};try{done=JSON.parse(localStorage.getItem('maslow')||'{}')}catch(e){}
+const fin=k=>{done[k]=1;try{localStorage.setItem('maslow',JSON.stringify(done))}catch(e){}};
+const jpOn={};let cur='menu';
 
-// pyramid
-$('#pyr').innerHTML=L.map((l,i)=>`<button class="lv" data-i="${i}" style="background:${l.c};width:${l.w};min-width:${i==4?'170px':'0'};clip-path:${l.cp};${i==4?'padding-top:46px':''}">${i+1}. ${l.k}<small>${l.jp}</small></button>`).join('');
-const seen=new Set();
-document.querySelectorAll('.lv').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.lv').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-  const l=L[b.dataset.i];seen.add(b.dataset.i);
-  $('#lvinfo').innerHTML=`<div class="panel" style="--c:${l.c}"><h3>${+b.dataset.i+1}. ${l.k} <span class="jp" style="display:inline">${l.jp}</span></h3>
-  <p style="margin:6px 0">${l.d}<span class="jp">${l.djp}</span></p><b>Examples:</b><ul>${l.ex.map(e=>`<li>${e}</li>`).join('')}</ul></div>`;
-  if(seen.size==5)mark('pyr');
-});
+function pyr(o={}){
+ const cx=170,hw=y=>(y-10)/300*165;let s='<svg class="pyr" viewBox="0 0 620 322" role="group" aria-label="Maslow pyramid">';
+ L.forEach((l,i)=>{const yb=310-60*i,yt=yb-60,my=yt+34;
+  const p=[[cx-hw(yt),yt],[cx+hw(yt),yt],[cx+hw(yb),yb],[cx-hw(yb),yb]].map(a=>a.join(',')).join(' ');
+  s+=`<g class="lay" data-i="${i}" tabindex="0" role="button" aria-label="${l.k}"><polygon points="${p}" fill="${C[i]}"/>
+  <text x="${cx}" y="${my+(i==4?10:6)}" text-anchor="middle" style="font-size:${i==4?22:26}px">${l.e}</text>
+  <line x1="${cx+hw(my)+4}" x2="372" y1="${my}" y2="${my}" stroke="${C[i]}" stroke-dasharray="3 4" stroke-width="2"/>
+  <text x="380" y="${my-1}">${i+1}. ${l.k}</text><text class="sm jps" x="380" y="${my+16}">${l.j}</text></g>`});
+ return s+'</svg>'}
+function onLay(f){document.querySelectorAll('.lay').forEach(g=>{g.onclick=()=>f(+g.dataset.i,g);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f(+g.dataset.i,g)}}})}
+const plq=i=>{const l=L[i];return `<div class="plaque"><h3>${i+1}. ${l.k} ${l.e}</h3>${jp(l.d,l.dj)}<b>Examples:</b><ul>${l.x.map(x=>`<li>${x}</li>`).join('')}</ul></div>`};
 
-// timeline
-const T=[['1908','Born in Brooklyn, New York. The oldest of seven children.','ニューヨーク・ブルックリン生まれ。7人きょうだいの長男。'],
-['1934','Earned his PhD at the University of Wisconsin. His adviser was Harry Harlow.','ウィスコンシン大学で博士号。指導教官はハリー・ハーロウ。'],
-['1937','Began teaching at Brooklyn College. Two mentors inspired his interest in human potential.','ブルックリン大学で教え始める。2人の師が人間の可能性への関心を育てた。'],
-['1943','Introduced the hierarchy of needs.','欲求階層説を発表。'],
-['1951','Began teaching at Brandeis University (until 1969).','ブランダイス大学で教え始める(1969年まで)。'],
-['1970','Died of a heart attack at age 62.','62歳で心臓発作により死去。']];
-$('#tl').innerHTML=T.map(t=>`<article><b>${t[0]}</b>${t[1]}<span class="jp">${t[2]}</span></article>`).join('');
-$('#tl').addEventListener('scroll',()=>{const e=$('#tl');if(e.scrollLeft+e.clientWidth>=e.scrollWidth-20)mark('tl')});
+function stepper(key,items){let i=0;const d=()=>{
+ st.innerHTML=items[i]+`<div class="nav"><button class="btn" id="pv" ${i?'':'disabled'}>◀</button><span class="dots">${items.map((_,k)=>`<i class="${k==i?'on':''}"></i>`).join('')}</span><button class="btn go" id="nx">${i==items.length-1?'DONE ★':'▶'}</button></div>`;
+ $('#pv').onclick=()=>{i--;d()};$('#nx').onclick=()=>{if(i==items.length-1){fin(key);go('menu')}else{i++;d()}}};d()}
 
-// flashcards
-const V=[['need','something a person must have','必要なもの・欲求'],['motivate','to give a reason to act','やる気にさせる'],['hierarchy','levels from low to high','階層・序列'],['safety net','protection against accidents (e.g. insurance)','セーフティネット'],['belong','to feel part of a group','所属する'],['esteem','respect and a good opinion of yourself','尊重・自尊心'],['potential','what you are able to become','可能性・潜在能力'],['deprivation','not having what you need','欠乏'],['subjective','based on personal opinion','主観的な'],['criticism','saying what is wrong with something','批判']];
-let flips=new Set();
-$('#fcs').innerHTML=V.map((v,i)=>`<button class="fc" data-i="${i}" aria-label="${v[0]}"><div><span class="f">${v[0]}</span><span class="b"><b>${v[0]}</b>${v[1]}<span class="jp">${v[2]}</span></span></div></button>`).join('');
-document.querySelectorAll('.fc').forEach(b=>b.onclick=()=>{b.classList.toggle('flip');flips.add(b.dataset.i);if(flips.size==V.length)mark('fc')});
+const V={
+menu(){
+ const door=r=>`<button class="door ${r[1]=='REVIEW'?'arc':''} ${done[r[0]]?'ok':''}" data-r="${r[0]}"><span class="st">★</span><span class="e">${r[4]}</span><b>${r[2]}</b><span class="jp">${r[3]}</span></button>`;
+ st.innerHTML=`<div class="hero"><h2 class="px">MASLOW MUSEUM</h2><p>${jp('Abraham Maslow and the Hierarchy of Needs. Visit the galleries, then beat the arcade.','マズローと欲求階層説。展示室で学び、アーケードで復習しよう。')}</p></div>
+ <div class="wing px">🏛 LEARN GALLERY <span class="jps">学ぶ</span></div><div class="rooms">${R.filter(r=>r[1]=='LEARN').map(door).join('')}</div>
+ <div class="wing px" style="color:var(--mg)">🕹 REVIEW ARCADE <span class="jps">復習</span></div><div class="rooms">${R.filter(r=>r[1]=='REVIEW').map(door).join('')}</div>`;
+ document.querySelectorAll('.door').forEach(b=>b.onclick=()=>go(b.dataset.r))},
 
-// sort
-const S=[['Drinking water when you are thirsty',0],['Buying health insurance',1],['Joining a school club to make friends',2],['Winning a prize for your studies',3],['Working to be the best painter you can be',4],['Sleeping enough every night',0],['Living in a safe neighborhood',1],['Being accepted by your family',2]];
-let sel=null,placed=0,wrong=0;
-$('#sb').innerHTML=S.map((s,i)=>`<button class="chip" data-i="${i}">${s[0]}</button>`).join('');
-$('#slots').innerHTML=L.map((l,i)=>`<button class="slot" data-i="${i}" style="--c:${l.c}"><strong>${i+1}. ${l.k}</strong><span class="jp">${l.jp}</span></button>`).join('');
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(c.classList.contains('ok'))return;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c});
-document.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{
-  if(!sel)return;const ok=S[sel.dataset.i][1]==s.dataset.i;
-  if(ok){sel.classList.remove('sel');sel.classList.add('ok');s.appendChild(sel);sel=null;placed++;
-    if(placed==S.length){$('#sortmsg').textContent=wrong?`All sorted! (${wrong} mistake${wrong>1?'s':''}) Try again for a perfect score.`:'Perfect! 完璧！';mark('sort')}}
-  else{wrong++;sel.classList.add('no');const c=sel;setTimeout(()=>c.classList.remove('no'),400)}
-});
+man(){const T=[['1908','👶','Born in Brooklyn, New York. He was the oldest of seven children of Jewish Russian immigrants.','ニューヨーク・ブルックリン生まれ。ユダヤ系ロシア移民の7人きょうだいの長男。'],
+['1934','🎓','Earned his PhD at the University of Wisconsin. His adviser was Harry Harlow, famous for rhesus monkey experiments.','ウィスコンシン大学で博士号。指導教官はアカゲザルの実験で有名なハリー・ハーロウ。'],
+['1937','🏫','Began teaching at Brooklyn College. Two mentors inspired his interest in human potential and mental health.','ブルックリン大学で教え始める。2人の師が人間の可能性と心の健康への関心を育てた。'],
+['1943','🔺','Introduced the hierarchy of needs, usually drawn as a pyramid.','ピラミッドで表されることが多い「欲求階層説」を発表。'],
+['1950s','💡','Became a founding father of humanistic psychology: study positive mental health, not only illness.','人間性心理学の創始者の一人に。病気だけでなく、前向きな心の健康を研究した。'],
+['1970','🕯️','Died of a heart attack at age 62, after working at Brandeis University and the Laughlin Institute.','62歳で心臓発作により死去。ブランダイス大学などで研究を続けた。']];
+ stepper('man',T.map(t=>`<div class="yr px">${t[0]}</div><div class="frame">${t[1]}</div><div class="plaque">${jp(t[2],t[3])}</div>`))},
 
-// quiz
-const Q=[['In what year did Maslow first introduce the hierarchy of needs?',['1908','1943','1970'],1,'It was 1943. 1908 is his birth year and 1970 is his death.','1943年。1908年は誕生、1970年は死去の年。'],
+pyr(){let seen=new Set();st.innerHTML=`<p style="text-align:center">${jp('Tap each level to open its label.','各段階をタップして説明を見よう。')}</p>${pyr()}<div id="pl"></div>`;
+ onLay((i,g)=>{document.querySelectorAll('.lay').forEach(x=>x.classList.remove('on'));g.classList.add('on');$('#pl').innerHTML=plq(i);seen.add(i);if(seen.size==5)fin('pyr')})},
+
+two(){st.innerHTML=`<div class="two"><button class="btn" id="bd">D-NEEDS</button><button class="btn no" id="bb">B-NEEDS</button></div>${pyr()}<div id="pl"></div>`;
+ const seen=new Set(),show=k=>{seen.add(k);document.querySelectorAll('.lay').forEach(g=>g.classList.toggle('dim',(k=='d')?+g.dataset.i>3:+g.dataset.i<4));
+  $('#pl').innerHTML=k=='d'?`<div class="plaque"><h3>D-needs: Deficiency needs</h3>${jp('They arise out of <b>deprivation</b>, which means lacking something. Levels 1 to 4. We must satisfy them to avoid unpleasant feelings or consequences.','足りないこと(欠乏)から生まれる欲求。第1〜4段階。満たさないと不快な状態になる。')}</div>`:`<div class="plaque"><h3>B-needs: Growth (Being) needs</h3>${jp('They arise from a desire to <b>grow</b> as a human being, not from deprivation. Self-actualization is a growth need.','人として成長したいという気持ちから生まれる欲求。欠乏からではない。自己実現がこれにあたる。')}</div>`;
+  if(seen.size==2)fin('two')};
+ $('#bd').onclick=()=>show('d');$('#bb').onclick=()=>show('b');show('d')},
+
+cri(){stepper('cri',[
+ `<div class="yr px">CASE 1</div><div class="frame">🔬</div><div class="plaque"><h3>The method</h3>${jp('Maslow studied the biographies of only <b>21 people</b> that he chose himself. So his idea of self-actualization is <b>subjective</b>. It is his own view, not proven scientific fact.','自分で選んだ21人の伝記だけを分析した。そのため「自己実現」は主観的で、科学的に証明された事実ではない。')}</div>`,
+ `<div class="yr px">CASE 2</div><div class="frame">⛓️</div><div class="plaque"><h3>The order</h3>${jp('Maslow said lower needs must be satisfied before higher ones. But people who live in <b>poverty</b> can still feel love and belonging.','下の欲求が先に満たされる必要があると主張したが、貧しい人でも愛や所属を感じることはできる。')}</div>`,
+ `<div class="yr px">VERDICT</div><div class="frame">🌟</div><div class="plaque"><h3>Still important</h3>${jp('Maslow moved psychology away from abnormal behavior and toward the <b>positive</b> side of human nature, mental health, and human potential.','マズローは心理学の関心を異常行動から、人間の前向きな面・心の健康・可能性へと向けた。')}</div>`])},
+
+wrd(){const W=[['need','something a person must have','必要なもの・欲求'],['motivate','to give someone a reason to act','やる気にさせる'],['hierarchy','levels from low to high','階層'],['safety net','protection against accidents, like insurance','安全網'],['belong','to feel part of a group','所属する'],['esteem','respect, and a good opinion of yourself','尊重・自尊心'],['potential','what you are able to become','可能性'],['deprivation','not having what you need','欠乏'],['subjective','based on personal opinion','主観的な'],['criticism','saying what is wrong with something','批判']];
+ let q=[...W],n=W.length,fl=false;const d=()=>{
+ if(!q.length){fin('wrd');st.innerHTML=`<div class="res"><h2 class="px">ALL WORDS CLEARED!</h2><p style="font-size:3rem">🃏</p><button class="btn go" id="m">MENU</button></div>`;$('#m').onclick=()=>go('menu');return}
+ const w=q[0];st.innerHTML=`<div class="hud"><span>CLEARED ${n-q.length}/${n}</span></div><button class="card" id="cd">${fl?`<span class="w">${w[0]}</span>${jp(w[1],w[2])}`:`<span class="w">${w[0]}</span><small style="opacity:.6">tap to flip</small>`}</button>
+ ${fl?`<div class="two"><button class="btn no" id="ag">AGAIN</button><button class="btn go" id="gt">GOT IT!</button></div>`:''}`;
+ $('#cd').onclick=()=>{fl=true;d()};
+ if(fl){$('#ag').onclick=()=>{q.push(q.shift());fl=false;d()};$('#gt').onclick=()=>{q.shift();fl=false;d()}}};d()},
+
+srt(){const S=[['Drinking water when you are thirsty',0],['Buying health insurance',1],['Joining a school club to make friends',2],['Winning a prize for your studies',3],['Working to become the best painter you can be',4],['Sleeping enough every night',0],['Living in a safe neighborhood',1],['Being accepted by your family',2],['Being part of a sports team and earning respect',3],['Trying to become an ideal father',4]].sort(()=>Math.random()-.5);
+ let i=0,sc=0,cb=0,miss=0;const d=()=>{
+ if(i>=S.length){fin('srt');st.innerHTML=`<div class="res"><h2 class="px">STAGE CLEAR!</h2><p class="px" style="font-size:.8rem;color:var(--cy)">SCORE ${sc}</p><p>${miss?miss+' mistakes. Play again for a perfect run!':'Perfect run! ⭐⭐⭐'}</p><div class="two"><button class="btn go" id="rp">PLAY AGAIN</button><button class="btn" id="m">MENU</button></div></div>`;$('#rp').onclick=()=>go('srt');$('#m').onclick=()=>go('menu');return}
+ st.innerHTML=`<div class="hud"><span>SCORE ${sc}</span><span>COMBO x${cb}</span><span>${i+1}/${S.length}</span></div><div class="incoming" id="in">${S[i][0]}</div><p style="text-align:center;margin:6px">${jp('Tap the level where this need belongs.','この欲求が属する段階をタップ。')}</p>${pyr()}`;
+ onLay((k,g)=>{if(k==S[i][1]){cb++;sc+=100*cb;g.classList.add('flash');i++;setTimeout(d,450)}else{cb=0;miss++;const b=$('#in');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');b.style.borderColor='var(--mg)'}})};d()},
+
+qz(){const Q=[['In what year did Maslow first introduce the hierarchy of needs?',['1908','1943','1970'],1,'It was 1943. (1908 = born, 1970 = died.)','1943年。(1908年は誕生、1970年は死去)'],
 ['Which need is at the bottom of the pyramid?',['Safety','Esteem','Physiological'],2,'Physiological needs are the most basic and vital for survival.','生理的欲求が最も基本で、生存に不可欠。'],
-['Who was Maslow\'s doctoral adviser at Wisconsin?',['Harry Harlow','Alfred Adler','Max Wertheimer'],0,'Harry Harlow, famous for his rhesus monkey experiments.','ハリー・ハーロウ。アカゲザルの実験で有名。'],
-['Deficiency needs (D-needs) come from…',['a desire to grow','deprivation','religion'],1,'D-needs arise out of deprivation: lacking something.','D欲求は欠乏(足りないこと)から生まれる。'],
-['How many people did Maslow study to describe self-actualization?',['7','21','62'],1,'He studied the biographies of 21 people he chose.','自分で選んだ21人の伝記を分析した。'],
-['People in poverty can still feel love. What does this challenge?',['That lower needs must be met first','That Maslow was born in 1908','That esteem is important'],0,'It challenges the idea that lower levels must be completed before higher ones.','「下の段階が先に満たされるべき」という考えへの反論。']];
-let right=0,ans=0;
-$('#quiz').innerHTML=Q.map((q,i)=>`<div class="q"><h3>${i+1}. ${q[0]}</h3>${q[1].map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join('')}<div class="fb" id="fb${i}"></div></div>`).join('');
-document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-  const i=+b.dataset.q,q=Q[i],o=+b.dataset.o,ok=o==q[2];
-  document.querySelectorAll(`[data-q="${i}"]`).forEach(x=>{x.disabled=true;if(+x.dataset.o==q[2])x.classList.add('ok')});
-  if(!ok)b.classList.add('no');else right++;
-  $('#fb'+i).innerHTML=(ok?'✅ Correct! ':'❌ Not quite. ')+q[3]+`<span class="jp">${q[4]}</span>`;
-  if(++ans==Q.length){$('#qs').textContent=`Score: ${right} / ${Q.length} ${right>=5?'⭐ Excellent!':right>=3?'👍 Good. Review and try again!':'📖 Read again and retry!'}`;mark('quiz')}
-});
+["Who was Maslow's doctoral adviser?",['Harry Harlow','Alfred Adler','Ruth Benedict'],0,'Harry Harlow, famous for his rhesus monkey experiments.','ハリー・ハーロウ。アカゲザルの実験で有名。'],
+['Deficiency needs (D-needs) arise out of…',['a desire to grow','deprivation','religion'],1,'D-needs come from deprivation: lacking something.','D欲求は欠乏から生まれる。'],
+['How many people did Maslow study to describe self-actualization?',['7','21','62'],1,'He analyzed the biographies of 21 people he chose.','自分で選んだ21人の伝記を分析した。'],
+['People in poverty can still feel love. What does this challenge?',['That lower needs must be met first','That Maslow was born in 1908','That esteem is important'],0,'It challenges the idea that lower needs must be satisfied before higher ones.','下の欲求が先に満たされるべきという考えへの反論。']];
+ let i=0,hp=3,sc=0;const d=()=>{
+ if(hp<=0||i>=Q.length){const w=hp>0;if(w)fin('qz');st.innerHTML=`<div class="res"><h2 class="px" style="color:${w?'var(--lime)':'var(--mg)'}">${w?'YOU WIN!':'GAME OVER'}</h2><p class="px" style="font-size:.8rem;color:var(--cy)">SCORE ${sc}</p><p>${w?'You beat the Quiz Challenge! 🏆':'Look at The Pyramid room again, then retry.'}</p><div class="two"><button class="btn go" id="rp">${w?'PLAY AGAIN':'RETRY'}</button><button class="btn" id="m">MENU</button></div></div>`;$('#rp').onclick=()=>go('qz');$('#m').onclick=()=>go('menu');return}
+ const q=Q[i];st.innerHTML=`<div class="hud"><span>SCORE ${sc}</span><span class="hp">${'♥'.repeat(hp)}${'♡'.repeat(3-hp)}</span><span>Q${i+1}/${Q.length}</span></div><div class="big"><h3 style="margin:0;font-weight:600;font-size:1.3rem">${q[0]}</h3></div>${q[1].map((o,j)=>`<button class="opt" data-o="${j}">${o}</button>`).join('')}<div id="fb"></div>`;
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=+b.dataset.o,ok=o==q[2];document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.o==q[2])x.classList.add('ok')});
+  if(ok)sc+=100;else{hp--;b.classList.add('bad')}
+  $('#fb').innerHTML=`<div class="plaque">${ok?'✅ Correct! ':'💔 Not quite. '}${jp(q[3],q[4])}</div><div class="nav"><button class="btn go" id="nq">NEXT ▶</button></div>`;$('#nq').onclick=()=>{i++;d()}})};d()},
 
-// writing
-const SS=['I think I am on the … level because…','I agree with Maslow because…','I disagree with Maslow because…','One example of a growth need is…','For example, …'];
-$('#st').innerHTML=SS.map(s=>`<button>${s}</button>`).join('');
-document.querySelectorAll('#st button').forEach(b=>b.onclick=()=>{const t=$('#ta');t.value+=(t.value?' ':'')+b.textContent.replace('…','');t.focus();upd()});
-function upd(){const n=($('#ta').value.match(/[A-Za-z']+/g)||[]).length;$('#wc').textContent=n+' words';if(n>=30)mark('write')}
-$('#ta').oninput=upd;
-
-// toggle
-$('#tg').onclick=()=>{const off=document.body.classList.toggle('nojp');$('#tg').textContent=off?'日本語 OFF':'日本語 ON';$('#tg').setAttribute('aria-pressed',!off)};
+wr(){const S=['I think I am on the … level because','I agree with Maslow because','I disagree with Maslow because','One example of a growth need is','For example,'];
+ st.innerHTML=`<div class="plaque"><h3>Your turn</h3>${jp('Which level are you on today? Do you agree with Maslow? Write 3 to 5 sentences in English.','今日のあなたはどの段階？マズローに賛成？英語で3〜5文書こう。')}</div><div class="chips">${S.map(s=>`<button>${s}</button>`).join('')}</div><textarea id="ta" placeholder="Write here..."></textarea><p class="px" id="wc" style="font-size:.6rem;color:var(--lime)">0 WORDS</p>`;
+ const up=()=>{const n=($('#ta').value.match(/[A-Za-z']+/g)||[]).length;$('#wc').textContent=n+' WORDS'+(n>=30?' ★ GREAT!':'');if(n>=30)fin('wr')};
+ $('#ta').oninput=up;document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{const t=$('#ta');t.value+=(t.value?' ':'')+b.textContent+' ';t.focus();up()})}
+};
+function go(k){cur=k;const r=R.find(x=>x[0]==k);window.scrollTo(0,0);
+ $('#back').hidden=$('#jt').hidden=k=='menu';$('#ttl').textContent=k=='menu'?'MASLOW MUSEUM':r[2].toUpperCase();
+ if(!(k in jpOn))jpOn[k]=true;sync();V[k]()}
+function sync(){document.body.classList.toggle('nojp',cur!='menu'&&!jpOn[cur]);$('#jt').textContent='日本語 '+(jpOn[cur]?'ON':'OFF')}
+$('#back').onclick=()=>go('menu');$('#jt').onclick=()=>{jpOn[cur]=!jpOn[cur];sync()};
+go('menu');
 </script>
 </body>
 </html>
