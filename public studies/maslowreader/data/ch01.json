@@ -1,0 +1,307 @@
+{
+ "parts": [
+  {
+   "title": "The Pyramid",
+   "lines": [
+    "Maslow introduced the hierarchy of needs in 1943.",
+    "It is usually drawn as a pyramid.",
+    "Unmet needs motivate behavior.",
+    "Basic needs are at the bottom.",
+    "Each level must be met before a person can move up."
+   ]
+  },
+  {
+   "title": "Physiological and Safety",
+   "lines": [
+    "Physiological needs are needs for survival.",
+    "They include food, water, air, and sleep.",
+    "Safety needs include money, a home, and health."
+   ]
+  },
+  {
+   "title": "Love, Esteem, and Self-Actualization",
+   "lines": [
+    "People need love and belonging.",
+    "Friends and family can meet this need.",
+    "Esteem means respect from yourself and others.",
+    "Self-actualization is at the top.",
+    "It means becoming everything you can be."
+   ]
+  },
+  {
+   "title": "Two Types of Needs",
+   "lines": [
+    "Deficiency needs are about filling a gap.",
+    "They are the first four levels.",
+    "Hunger pushes you to eat.",
+    "Growth needs are about becoming more of who you can be.",
+    "They come from a wish to grow."
+   ]
+  },
+  {
+   "title": "Criticisms",
+   "lines": [
+    "The research was subjective.",
+    "Maslow chose 21 people and studied their lives.",
+    "His own opinion decided who was studied.",
+    "The order may be too strict.",
+    "People living in poverty can still love others."
+   ]
+  }
+ ],
+ "review": [
+  {
+   "from": 1,
+   "to": 3,
+   "gaps": [
+    "needs",
+    "pyramid",
+    "bottom",
+    "survival",
+    "safety",
+    "love",
+    "respect",
+    "top"
+   ],
+   "questions": [
+    {
+     "q": "How is the hierarchy usually drawn?",
+     "ja": "この説はふつうどう描かれますか？",
+     "options": [
+      "As a pyramid",
+      "As a circle",
+      "As a line"
+     ]
+    },
+    {
+     "q": "Which needs are for survival?",
+     "ja": "生きるための欲求はどれですか？",
+     "options": [
+      "Physiological needs",
+      "Esteem needs",
+      "Love needs"
+     ]
+    },
+    {
+     "q": "What is at the top?",
+     "ja": "一番上は何ですか？",
+     "options": [
+      "Self-actualization",
+      "Safety",
+      "Esteem"
+     ]
+    }
+   ],
+   "matching": [
+    [
+     "欲求",
+     "needs"
+    ],
+    [
+     "一番下に",
+     "at the bottom"
+    ],
+    [
+     "生きるために",
+     "for survival"
+    ],
+    [
+     "愛と所属",
+     "love and belonging"
+    ],
+    [
+     "尊敬",
+     "respect"
+    ],
+    [
+     "一番上に",
+     "at the top"
+    ],
+    [
+     "上に進む",
+     "move up"
+    ]
+   ]
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "gaps": [
+    "gap",
+    "four",
+    "eat",
+    "grow",
+    "subjective",
+    "opinion",
+    "strict",
+    "poverty"
+   ],
+   "questions": [
+    {
+     "q": "What are deficiency needs about?",
+     "ja": "欠乏欲求とは何ですか？",
+     "options": [
+      "Filling a gap",
+      "Becoming an artist",
+      "Studying lives"
+     ]
+    },
+    {
+     "q": "How many people did Maslow choose?",
+     "ja": "マズローは何人を選びましたか？",
+     "options": [
+      "21",
+      "4",
+      "43"
+     ]
+    },
+    {
+     "q": "What is one criticism of the order?",
+     "ja": "順番への批判はどれですか？",
+     "options": [
+      "It may be too strict",
+      "It has no top",
+      "It is too short"
+     ]
+    }
+   ],
+   "matching": [
+    [
+     "欠乏欲求",
+     "deficiency needs"
+    ],
+    [
+     "成長欲求",
+     "growth needs"
+    ],
+    [
+     "足りないものを満たす",
+     "filling a gap"
+    ],
+    [
+     "研究",
+     "the research"
+    ],
+    [
+     "主観的な",
+     "subjective"
+    ],
+    [
+     "厳しすぎる",
+     "too strict"
+    ],
+    [
+     "貧困の中で",
+     "in poverty"
+    ]
+   ]
+  }
+ ],
+ "words": {
+  "maslow": "マズロー",
+  "introduced": "紹介した",
+  "the": "その",
+  "hierarchy": "階層",
+  "of": "～の",
+  "needs": "欲求",
+  "in": "～で",
+  "1943": "1943年",
+  "it": "それ",
+  "is": "～です",
+  "usually": "ふつう",
+  "drawn": "描かれる",
+  "as": "～として",
+  "a": "一つの",
+  "pyramid": "ピラミッド",
+  "unmet": "満たされていない",
+  "motivate": "動機づける",
+  "behavior": "行動",
+  "basic": "基本的な",
+  "are": "～です",
+  "at": "～に",
+  "bottom": "一番下",
+  "each": "それぞれの",
+  "level": "段階",
+  "must": "～しなければならない",
+  "be": "～である",
+  "met": "満たされる",
+  "before": "～の前に",
+  "person": "人",
+  "can": "～できる",
+  "move": "進む",
+  "up": "上へ",
+  "physiological": "生理的な",
+  "for": "～のための",
+  "survival": "生存",
+  "they": "それら",
+  "include": "含む",
+  "food": "食べ物",
+  "water": "水",
+  "air": "空気",
+  "and": "そして",
+  "sleep": "睡眠",
+  "safety": "安全",
+  "money": "お金",
+  "home": "家",
+  "health": "健康",
+  "people": "人々",
+  "need": "必要とする",
+  "love": "愛",
+  "belonging": "所属",
+  "friends": "友達",
+  "family": "家族",
+  "meet": "満たす",
+  "this": "この",
+  "esteem": "承認",
+  "means": "意味する",
+  "respect": "尊敬",
+  "from": "～から",
+  "yourself": "あなた自身",
+  "others": "他の人",
+  "self-actualization": "自己実現",
+  "top": "一番上",
+  "becoming": "～になること",
+  "everything": "すべて",
+  "you": "あなた",
+  "two": "二つ",
+  "types": "種類",
+  "deficiency": "欠乏",
+  "about": "～について",
+  "filling": "埋めること",
+  "gap": "すき間",
+  "first": "最初の",
+  "four": "四つ",
+  "levels": "段階（複数）",
+  "hunger": "空腹",
+  "pushes": "押す",
+  "to": "～へ",
+  "eat": "食べる",
+  "growth": "成長",
+  "more": "より多く",
+  "who": "だれ",
+  "come": "来る",
+  "wish": "願い",
+  "grow": "成長する",
+  "research": "研究",
+  "was": "～だった",
+  "subjective": "主観的な",
+  "chose": "選んだ",
+  "21": "21",
+  "studied": "研究した",
+  "their": "彼らの",
+  "lives": "人生",
+  "his": "彼の",
+  "own": "自身の",
+  "opinion": "意見",
+  "decided": "決めた",
+  "order": "順番",
+  "may": "～かもしれない",
+  "too": "～すぎる",
+  "strict": "厳しい",
+  "living": "暮らしている",
+  "poverty": "貧困",
+  "still": "それでも",
+  "criticisms": "批判",
+  "actualization": "実現"
+ }
+}
