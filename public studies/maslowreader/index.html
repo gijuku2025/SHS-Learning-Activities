@@ -99,7 +99,7 @@ function lineEl(line){
 }
 function word(k){
  const d=C.dict[k];if(!d)return;speak(k);
- const add=btn(list[k]?"単語帳に追加ずみ":"単語帳に追加",()=>{list[k]??={ja:d,box:0,due:0};save();add.textContent="単語帳に追加ずみ"});
+ const add=btn(list[k]?"単語帳に追加ずみ":"単語帳に追加",()=>{list[k]??={ja:d,st:"new"};save();add.textContent="単語帳に追加ずみ"});
  pop.replaceChildren(h("div",{className:"big",textContent:k}),h("div",{lang:"ja",textContent:d.split("|")[0]}),add,btn("聞く",()=>speak(k)),btn("閉じる",()=>pop.hidden=true));
  pop.hidden=false;
 }
@@ -107,7 +107,7 @@ function word(k){
 function home(){
  stop();pop.hidden=true;C=null;
  app.replaceChildren(h("header",{},h("div",{className:"pyramid"}),h("h1",{innerHTML:"Maslow’s Hierarchy<br>of Needs"}),h("p",{textContent:"章を選んでください"})),
- h("main",{},h("div",{className:"row"},btn(`単語帳（今日の復習：${Object.values(list).filter(w=>w.ja&&w.due<=Date.now()).length}）`,study,"main")),h("div",{className:"grid"},Array.from({length:CHAPTERS.length},(_,i)=>{const c=CHAPTERS[i],b=btn(i+1,()=>open(i),c?"open":"");b.disabled=!c;b.ariaLabel=`第${i+1}章 ${c?c.ja:"準備中"}`;return b}))));
+ h("main",{},h("div",{className:"row"},btn(`単語帳（今日の復習：${dueCards().length}枚）`,study,"main")),h("div",{className:"grid"},Array.from({length:CHAPTERS.length},(_,i)=>{const c=CHAPTERS[i],b=btn(i+1,()=>open(i),c?"open":"");b.disabled=!c;b.ariaLabel=`第${i+1}章 ${c?c.ja:"準備中"}`;return b}))));
 }
 const getJSON=async f=>{const r=await fetch(f,{cache:"no-cache"});if(!r.ok)throw Error(f+" not found");return r.json()};
 const fail=e=>app.replaceChildren(h("main",{},h("p",{textContent:location.protocol=="file:"?"Open this app from its GitHub Pages address. Chapter files cannot load when index.html is opened directly.":"Could not load the chapter: "+e.message})));
@@ -214,38 +214,113 @@ function gapFill(box,g,lines){
  box.append(h("p",{textContent:"英語を聞いて、ぬけている単語を入力しましょう。"}),h("div",{className:"row"},btn("全部聞く",()=>all(0),"main"),btn("止める",stop),slow,btn("単語のヒント",()=>bank.hidden=!bank.hidden)),bank,...rows,
  h("div",{className:"row"},btn("答え合わせ",check,"main"),btn("答えを見る",()=>fields.forEach(f=>{f.value=f.answer;f.classList.remove("bad")})),btn("もう一度",render)),msg);
 }
+/* ---- spaced review: new -> learning (4 steps) -> review (two directions) ---- */
+const NEW_PER_DAY=5,DIRS=["en","ja"],SKIP="the a an is are of to and it in at be".split(" ");
+const day=n=>{const d=new Date;d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d.getTime()};
+const card=(iv,due)=>({iv,ef:2.5,due,miss:0});
+function migrate(){for(const w of Object.values(list))if(!w.st){
+ if(w.box>0){const iv=[0,1,3,7,14][w.box];w.st="rev";w.d={en:card(iv,w.due),ja:card(iv,w.due)}}else w.st="new";
+ delete w.box;delete w.due}}
+migrate();
+const dueCards=()=>Object.keys(list).flatMap(k=>list[k].st=="rev"?DIRS.filter(d=>list[k].d[d].due<=Date.now()).map(dir=>({k,dir})):[]);
+const newToday=()=>set.newDay==day(0)?set.newCount:0;
+let DECK;
+async function deck(){
+ if(DECK)return DECK;const d={dict:{},lines:[]};
+ for(const c of CHAPTERS){const j=await getJSON(c.file);Object.assign(d.dict,j.words);d.lines.push(...j.parts.flatMap(p=>p.lines))}
+ return DECK=d;
+}
+/* true when the answers differ by one letter */
+const near=(a,b)=>{if(b.length<4||Math.abs(a.length-b.length)>1)return false;let i=0;while(a[i]&&a[i]==b[i])i++;return[[1,1],[1,0],[0,1]].some(([x,y])=>a.slice(i+x)==b.slice(i+y))};
+const norm=s=>s.normalize("NFKC").toLowerCase().replace(/[\s～~〜。、.,]|\(.*?\)/g,"");
 function words(main,redraw=render){
  const box=h("div",{className:"panel"});main.append(box);
- const keys=Object.keys(list).filter(k=>list[k].ja);
- if(!keys.length)return box.append("単語帳は空です。「読む」で単語をタップして追加しましょう。");
- const card=(k,toEn)=>({k,toEn});
- const start=ks=>{
-  const q=shuffle(ks.flatMap(k=>[card(k,true),card(k,false)])),missed=new Set,dueAtStart=new Set(ks.filter(k=>list[k].due<=Date.now()));
-  (function next(){
-   const c=q.shift();if(!c)return redraw();
-   const w=list[c.k],alts=w.ja.split("|"),ja=alts[0];
-   const inp=h("input",{autocomplete:"off",autocapitalize:"off",spellcheck:false,lang:c.toEn?"en":"ja",placeholder:c.toEn?`英語で入力（最初の文字は ${c.k[0]}）`:"日本語で入力"});
-   const out=h("div");let answered=false;
-   const norm=s=>s.normalize("NFKC").toLowerCase().replace(/[\s～~〜。、.,]|\(.*?\)/g,"");
-   const grade=ok=>{
-    if(!ok){missed.add(c.k);w.box=0;w.due=0;q.push(c)}
-    /* move up one level only when the word was due and both directions were right */
-    else if(dueAtStart.has(c.k)&&!missed.has(c.k)&&!q.some(x=>x.k==c.k)){w.box=Math.min(w.box+1,4);const d=new Date;d.setHours(0,0,0,0);d.setDate(d.getDate()+[0,1,3,7,14][w.box]);w.due=d.getTime()}
-    save();next()};
-   const check=()=>{
-    if(answered||!inp.value.trim())return;answered=true;
-    const good=c.toEn?[c.k]:[...alts,...ja.split(/[、（]/)],ok=good.some(a=>norm(a)==norm(inp.value));
-    out.replaceChildren(h("p",{className:ok?"ok":"bad",textContent:(ok?"正解：":"答え：")+(c.toEn?c.k:ja)}),btn("次へ",()=>grade(ok),"main"),...ok?[]:[btn("私の答えも正しい",()=>grade(true))]);
-    if(c.toEn)speak(c.k);
-   };
-   inp.onkeydown=e=>{if(e.key=="Enter"&&!e.isComposing){e.preventDefault();check()}};
-   box.replaceChildren(h("p",{textContent:`のこり${q.length+1}枚`}),h("p",{className:"big",textContent:c.toEn?ja:c.k}),inp,h("div",{className:"row"},btn("答え合わせ",check,"main")),out);
-   inp.focus();
-  })();
+ deck().then(d=>dashboard(box,d,redraw)).catch(e=>box.append("Could not load the words: "+e.message));
+}
+function dashboard(box,D,redraw){
+ const keys=Object.keys(list),is=s=>keys.filter(k=>list[k].st==s);
+ const order=[...new Set(D.lines.flatMap(l=>l.split(" ").map(key)))].filter(k=>D.dict[k]&&!SKIP.includes(k));
+ const fresh=[...is("new"),...order.filter(k=>!list[k])],learning=is("learn"),due=dueCards();
+ const mastered=is("rev").filter(k=>DIRS.every(d=>list[k].d[d].iv>=21));
+ const room=Math.max(0,NEW_PER_DAY-newToday()),batch=[...learning,...fresh.slice(0,room)];
+ const tomorrow=is("rev").flatMap(k=>DIRS.filter(d=>{const t=list[k].d[d].due;return t>Date.now()&&t<day(2)})).length;
+ box.replaceChildren(
+  h("p",{textContent:`未学習 ${fresh.length}　学習中 ${learning.length}　復習中 ${is("rev").length-mastered.length}　定着 ${mastered.length}`}),
+  h("p",{textContent:`今日の復習 ${due.length}枚　明日の復習 ${tomorrow}枚`}),
+  h("div",{className:"row"},due.length?btn("復習する",()=>review_(box,D,due,redraw),"main"):[],
+   batch.length?btn(`新しい単語を学ぶ（${batch.length}語）`,()=>learn(box,D,batch,redraw),"main"):h("span",{textContent:"今日の新しい単語は終わりです。"}),keys.length?btn("全部練習する（予定は変わりません）",()=>practise(box,keys,redraw)):[]),
+  ...keys.map(k=>h("div",{className:"row"},btn("削除",()=>{delete list[k];save();redraw()}),h("b",{textContent:k}),list[k].ja.split("|")[0],h("small",{textContent:{new:"未学習",learn:"学習中",rev:"復習"}[list[k].st]+(list[k].hard?"・難しい":"")}))));
+}
+/* free practice: never changes or saves the schedule */
+function practise(box,keys,redraw){
+ const q=shuffle(keys.flatMap(k=>DIRS.map(dir=>({k,dir}))));
+ (function next(){
+  const c=q.shift();if(!c)return redraw();
+  ask(box,c.k,list[c.k],c.dir,false,`${q.length+1}枚`,ok=>{if(!ok)q.splice(3,0,c);next()});
+ })();
+}
+/* one typed question; done(ok) runs after the learner presses 次へ */
+function ask(box,k,w,dir,hint,left,done){
+ const alts=w.ja.split("|"),toEn=dir=="en",good=toEn?[k]:[...alts,...alts[0].split(/[、（]/)];
+ const inp=h("input",{autocomplete:"off",autocapitalize:"off",spellcheck:false,lang:toEn?"en":"ja",placeholder:toEn?"英語で入力"+(hint?`（最初の文字は ${k[0]}）`:""):"日本語で入力"});
+ const out=h("div");let answered=false,retried=false;
+ const check=()=>{
+  const v=norm(inp.value);if(answered||!v)return;
+  const ok=good.some(a=>norm(a)==v);
+  if(!ok&&!retried&&good.some(a=>near(v,norm(a)))){retried=true;return out.replaceChildren(h("p",{textContent:"おしい！つづりを確かめて、もう一度。"}))}
+  answered=true;speak(k);
+  const nx=btn("次へ",()=>done(ok),"main");
+  out.replaceChildren(h("p",{className:ok?"ok":"bad",textContent:(ok?"正解：":"答え：")+k+" = "+alts[0]}),nx,...ok?[]:[btn("私の答えも正しい",()=>done(true))]);nx.focus();
  };
- const due=keys.filter(k=>list[k].due<=Date.now());
- box.append(h("p",{textContent:`保存した単語：${keys.length}　今日の復習：${due.length}`}),h("div",{className:"row"},due.length?btn("今日の単語を復習",()=>start(due),"main"):[],btn("全部練習する",()=>start(keys))),
- ...keys.map(k=>h("div",{className:"row"},btn("削除",()=>{delete list[k];save();redraw()}),h("b",{textContent:k}),list[k].ja.split("|")[0])));
+ inp.onkeydown=e=>{if(e.key=="Enter"&&!e.isComposing){e.preventDefault();check()}};
+ box.replaceChildren(h("p",{textContent:`のこり${left}`}),h("p",{className:"big",textContent:toEn?alts[0]:k}),inp,h("div",{className:"row"},btn("答え合わせ",check,"main")),out);
+ inp.focus();
+}
+function choose(box,D,k,listen,done){
+ const ja=x=>(list[x]?.ja||D.dict[x]).split("|")[0],label=x=>listen?x:ja(x);
+ const others=shuffle(Object.keys(D.dict).filter(x=>!SKIP.includes(x)&&x!=k&&ja(x)!=ja(k))).slice(0,3);
+ let answered=false;const out=h("div");
+ const opts=shuffle([k,...others]).map(x=>{const b=btn(label(x),()=>{if(answered)return;answered=true;const ok=x==k;b.classList.add(ok?"ok":"bad");
+  out.replaceChildren(h("p",{textContent:k+" = "+ja(k)}),btn("次へ",()=>done(ok),"main"))},"opt");return b});
+ box.replaceChildren(h("p",{textContent:listen?"聞こえた単語を選びましょう。":"意味を選びましょう。"}),listen?btn("▶ もう一度聞く",()=>speak(k)):h("p",{className:"big",textContent:k}),...opts,out);
+ speak(k);
+}
+function learn(box,D,keys,redraw){
+ const q=keys.map(k=>({k,step:list[k]?.st=="learn"?list[k].step:0}));
+ (function next(){
+  stop();const c=q.shift();if(!c)return redraw();
+  const {k}=c,w=list[k]||{ja:D.dict[k],st:"new"};
+  const later=step=>{c.step=step;if(list[k]){list[k].step=step;save()}q.splice(2,0,c);next()};
+  const graded=ok=>later(ok?c.step+1:Math.max(1,c.step-1));
+  if(c.step==0){
+   const ex=D.lines.find(l=>l.split(" ").map(key).includes(k));
+   const start=()=>{if(w.st=="new"){set.newCount=newToday()+1;set.newDay=day(0)}list[k]=w;w.st="learn";later(1)};
+   box.replaceChildren(h("p",{textContent:"新しい単語"}),h("p",{className:"big",textContent:k}),h("p",{textContent:w.ja.split("|")[0]}),ex?h("p",{textContent:ex}):"",
+    h("div",{className:"row"},btn("▶ 聞く",()=>speak(k)),ex?btn("▶ 文を聞く",()=>speak(ex)):"",btn("覚える",start,"main"),
+    w.st=="new"?btn("もう知っています",()=>{list[k]={ja:w.ja,st:"rev",d:{en:card(14,day(14)),ja:card(14,day(14))}};save();next()}):""));
+   speak(k);
+  }else if(c.step<3)choose(box,D,k,c.step==2,graded);
+  else if(c.step<5)ask(box,k,w,"en",c.step==3,`${q.length+1}語`,graded);
+  else{w.st="rev";delete w.step;w.d??={en:card(1,0),ja:card(1,0)};DIRS.forEach(d=>Object.assign(w.d[d],{iv:1,due:day(1),miss:0}));save();next()}
+ })();
+}
+function review_(box,D,due,redraw){
+ const q=shuffle(due),failed=new Set;
+ (function next(){
+  const c=q.shift();if(!c)return redraw();
+  const w=list[c.k];if(!w||w.st!="rev")return next();
+  const s=w.d[c.dir],id=c.k+c.dir;
+  ask(box,c.k,w,c.dir,false,`${q.length+1}枚`,ok=>{
+   if(!ok){
+    if(!failed.has(id)){failed.add(id);s.miss++;s.ef=Math.max(1.3,s.ef-.2);s.iv=Math.max(1,Math.round(s.iv*.25));s.due=0}
+    if(s.miss>=4){w.st="learn";w.step=0;w.hard=true}else q.splice(3,0,c);
+   }else{
+    if(!failed.has(id))s.iv=Math.min(365,s.iv<3?3:Math.round(s.iv*s.ef));
+    s.due=day(s.iv);
+   }
+   save();next();
+  });
+ })();
 }
 if(synth)synth.onvoiceschanged=()=>{const s=$("select");if(s&&!s.length)render()};
 getJSON("data/chapters.json").then(c=>{CHAPTERS=c;home()}).catch(fail);
